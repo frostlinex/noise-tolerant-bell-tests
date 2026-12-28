@@ -2,7 +2,7 @@
 
 **If a Bell test loses too many particles, it proves nothing. This repository contains new tests that still work when each side detects less than half of its particles and the state has 1% white noise.** It has a paper, the inequalities as data files, and two programs that check them.
 
-[Read the paper (PDF)](paper/bell-tests.pdf) · [Read the specification](spec/SPEC.md)
+[Read the paper (PDF)](paper/bell-tests.pdf) · [Read the specification](spec/SPEC.md) · [Zenodo record, DOI 10.5281/zenodo.25728020](https://doi.org/10.5281/zenodo.25728020)
 
 ## Results
 
