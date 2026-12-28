@@ -45,7 +45,7 @@ The program rebuilds the measurements from Pauli matrices, computes the quantum 
 The second program was written by a separate AI agent that saw only the specification and the data files. It confirms all nine inequalities, including T30, and needs numpy:
 
 ```sh
-cd verifier-independent && ./run_all.sh     # 5 to 10 minutes
+cd verifier-independent && ./run_all.sh     # 5 to 10 minutes on a fast laptop, about 30 on a small server
 ```
 
 ## Contents
