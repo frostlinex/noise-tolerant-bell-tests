@@ -1,0 +1,23 @@
+T18: m=18 K=16 click=-101 claimed=1788 | verified generators=12, setting group order=192, kernel order=1024 | subset orbits=2815 covering 262144 = 2^18 subsets | 16-bit magnitude <= 15952 | wlog=0 mode=prove beta=1788 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0       1            1              1              1     0.00
+     1       2           18              2              1     0.00
+     2       8          153              8              1     0.00
+     3      22          816             22              1     0.00
+     4      56         3060             56              1     0.00
+     5     116         8568            467              8     0.00
+     6     217        18564           2644             20     0.01
+     7     326        31824           8073             53     0.01
+     8     428        43758          17754            104     0.05
+     9     463        48620          39017            144     0.07
+    10     428        43758          64209            249     0.13
+    11     326        31824         110231            626     0.25
+    12     217        18564         139670           1404     0.35
+    13     116         8568         152284           2104     0.38
+    14      56         3060         173995           4175     0.32
+    15      22          816         159489           9045     0.26
+    16       8          153         122179          17709     0.21
+    17       2           18          55750          29412     0.11
+    18       1            1          53356          53356     0.10
+  total nodes=1099207 bound evaluations=59311183 cpu=2.26 s wall=0.78 s; subsets covered by finished jobs=262144
+RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788

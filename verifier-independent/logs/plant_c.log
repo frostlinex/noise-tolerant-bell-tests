@@ -1,0 +1,2 @@
+CLIMB T24_noiseless best=1280 (claimed bound 1280) hits=340 of 25000
+PLANTED T24_noiseless: 2500 strategy patterns with values 640..1280 (claimed bound 1280), 3922 searches, missed: 0, nodes 3670431

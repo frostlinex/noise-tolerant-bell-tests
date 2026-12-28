@@ -1,0 +1,10 @@
+T10            Alice answers  4, Bob  8 settings;  32 pairs agree,   0 disagree; score    12, claimed bound    12 -> ATTAINED
+T12            Alice answers  4, Bob  8 settings;  32 pairs agree,   0 disagree; score    96, claimed bound    96 -> ATTAINED
+T15_noiseless  Alice answers 14, Bob 14 settings; 182 pairs agree,  14 disagree; score     0, claimed bound     0 -> ATTAINED
+T15            Alice answers  4, Bob 14 settings;  56 pairs agree,   0 disagree; score   336, claimed bound   336 -> ATTAINED
+T18            Alice answers  8, Bob  8 settings;  64 pairs agree,   0 disagree; score  1788, claimed bound  1788 -> ATTAINED
+T24_noiseless  Alice answers  7, Bob 17 settings; 119 pairs agree,   0 disagree; score  1280, claimed bound  1280 -> ATTAINED
+T24            Alice answers  7, Bob 17 settings; 119 pairs agree,   0 disagree; score  2992, claimed bound  2992 -> ATTAINED
+T24S           Alice answers  4, Bob 16 settings;  64 pairs agree,   0 disagree; score    96, claimed bound    96 -> ATTAINED
+T30            Alice answers  8, Bob 20 settings; 160 pairs agree,   0 disagree; score   720, claimed bound   720 -> ATTAINED
+ALL BOUNDS ATTAINED BY EXPLICIT STRATEGIES

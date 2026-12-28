@@ -1,0 +1,23 @@
+{
+ "test": "T15",
+ "visibility": "1",
+ "efficiency": "48/97",
+ "note": "Local model for the 15-setting correlations without noise. Each strategy lists one outcome per setting, null = no result. Outcome x stands for the eigenvalues of the three generators in spec/T15.json, read as a binary number with the first generator as the highest bit and bit 1 = eigenvalue -1. Average each strategy over the symmetries in verifier/symmetries/T15.json and over exchanging the two parties.",
+ "strategies": [
+  {
+   "weight": "5040/9409",
+   "alice": [null, 0, null, null, 6, null, 4, 3, null, null, null, null, 4, null, 4],
+   "bob": [2, null, 3, 6, null, 4, null, null, 0, null, 4, 6, null, 4, null]
+  },
+  {
+   "weight": "49/9409",
+   "alice": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+   "bob": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+  },
+  {
+   "weight": "4320/9409",
+   "alice": [4, null, null, 0, 3, 6, null, null, null, 6, 6, null, null, 6, 6],
+   "bob": [4, null, null, 0, 3, 6, null, null, null, 6, 6, null, null, 6, 6]
+  }
+ ]
+}

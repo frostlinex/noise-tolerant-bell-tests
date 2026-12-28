@@ -1,0 +1,1 @@
+VALIDATE large  seed=4: 9 instances, 8 with maximum > 0, 54 prover runs, all equal to brute force; maxima range 0..1088; 54.9 s

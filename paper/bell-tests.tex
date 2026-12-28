@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\pgfplotsset{compat=1.17}
+
+\definecolor{linkblue}{rgb}{0.05,0.15,0.45}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  bookmarksnumbered=true,
+  pdftitle={Bell tests with few settings that tolerate both loss and noise},
+  pdfauthor={Luqman Osman}
+}
+
+\setlist[enumerate]{topsep=4pt,itemsep=3pt,leftmargin=2.2em}
+\emergencystretch=1em
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{section}{Section}{Sections}
+\crefname{equation}{}{}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\mathrm{PG}(3,2)}
+\newcommand{\etac}{\eta_{\mathrm c}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\T}[1]{\textup{T#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[Bell tests that tolerate loss and noise]{Bell tests with few settings that tolerate both loss and noise}
+\author{Luqman Osman}
+\date{December 28, 2026}
+\keywords{Bell inequality, detection loophole, detection efficiency, white noise, stabilizer measurements}
+
+\begin{document}
+
+\begin{abstract}
+If too many particles are lost in a Bell test, a local model can explain the data. We give two-party Bell inequalities for which the required detection efficiency is low, the number of settings is small, and some white noise is allowed. The states are maximally entangled, and the measurements are joint measurements of commuting Pauli observables. With 24 settings per party on four entangled qubit pairs, local dimension 16, the inequality is violated above efficiency $1/\sqrt6\approx0.408$ without noise and above $0.4274$ with $1\%$ white noise. With 15 settings on three pairs, dimension 8, the values are $48/97\approx0.495$ and $0.5082$. A pair of qubits needs $0.667$ and $0.742$ in the same model. Every trial is counted, and a missing result is an outcome of its own. The efficiency is low because the inequalities compare the results for all pairs of settings, and not only results that must coincide. We prove a general bound of this kind and a product rule for it, which gives $(8/15)^k$ in dimension $8^k$. The local bounds are proved by exhaustive computer search in integer arithmetic and confirmed by a second program written from the specification alone. For the 15-setting correlations without noise, $48/97$ is exact. The results are theoretical. An experiment would need one pair of particles that carries all three or four entangled pairs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In a Bell test two separated parties each choose a setting and record a result. If the statistics violate a Bell inequality, no local model explains them. Real detectors miss some particles. If the missing trials are dropped, the conclusion depends on the assumption that the detected particles are a fair sample. This is the detection loophole. The way to close it is to keep every trial and to violate the inequality anyway, which requires the efficiency $\eta$, the probability that a party gets a result, to exceed a threshold $\etac$. We assume that both parties have the same efficiency and lose particles independently.
+
+For two qubits the threshold is $2/3$. Eberhard \cite{eberhard} showed that it can be approached with weakly entangled states, but only if there is almost no noise. With the noise model below, $1\%$ of white noise raises it to $0.742$. Massar \cite{massar} proved that the threshold can be made arbitrarily small in large dimension. The question is how large the dimension and the number of settings must be, and how much noise can be tolerated. \Cref{tab:prior} lists earlier results for two parties with equal efficiency.
+
+This paper gives tests in dimensions 8 and 16 with 10 to 30 settings per party. \Cref{tab:main} shows their thresholds. Three points may be useful.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item With 24 settings in dimension 16 the threshold is $1/\sqrt6\approx0.408$. The best proved value in this dimension that we know of was $0.516$, with 4320 settings.
+\item The tests still work with noise. At $1\%$ white noise the 24-setting test needs $\eta>0.4274$, and one test in dimension 8 needs $\eta>0.4982$.
+\item The number of settings is small enough that the inequality can be written in one line and checked by computer in a minute or two.
+\end{enumerate}
+
+\begin{table}
+\caption{Thresholds of the tests in this paper. Each value is a proved upper bound on the critical efficiency: above it, no local model exists. The last row is the Clauser--Horne test \cite{ch} for two qubits in the same noise model, optimized numerically over states and settings.}\label{tab:main}
+\begin{tabular}{lrrlll}
+\toprule
+Test & $d$ & Settings & No noise & $1\%$ noise & $2\%$ noise\\
+\midrule
+\T{10} & 8 & 10 & $\sqrt{2/5}\approx0.6325$ & 0.6439 & 0.6559\\
+\T{12} & 8 & 12 & $1/\sqrt3\approx0.5774$ & 0.5896 & 0.6027\\
+\T{15} & 8 & 15 & $48/97\approx0.4949$ & 0.5082 & 0.5212\\
+\T{30} & 8 & 30 & 0.4822 & 0.4982 & 0.5158\\
+\T{18} & 16 & 18 & 0.4709 & 0.4878 & 0.5065\\
+\T{24S} & 16 & 24 & $1/\sqrt6\approx0.4083$ & 0.4274 & 0.4494\\
+\midrule
+Two qubits & 2 & 2 & 0.6667 & 0.7424 & 0.7648\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Earlier thresholds for two parties with equal efficiency, without noise. All use maximally entangled states except the two marked $*$, which are limits of weakly entangled states. In the rows from \cite{xu} each setting is a yes/no measurement.}\label{tab:prior}
+\begin{tabular}{rlrl}
+\toprule
+$d$ & Threshold & Settings & Source\\
+\midrule
+2 & $0.667^*$ & 2 & Eberhard \cite{eberhard}\\
+4 & $0.618^*$ & 4 & V\'ertesi, Pironio and Brunner \cite{vpb}\\
+8 & 0.740 & 8 & M\'arton, Bene and V\'ertesi \cite{mbv}\\
+8 & 0.730 & 240 & Xu et al.\ \cite{xu}\\
+8 & 0.4987 & 80 & the author \cite{osman}, almost no noise allowed\\
+16 & 0.693 & 16 & M\'arton, Bene and V\'ertesi \cite{mbv}, numerical\\
+16 & 0.516 & 4320 & Xu et al.\ \cite{xu}\\
+16 & 0.415 & 36720 & Xu et al.\ \cite{xu}, if a conjecture holds\\
+28 & 0.407 & $2^{26}$ & Xu et al.\ \cite{xu}\\
+64 & 0.533 & & Xu et al.\ \cite{xu}, product construction\\
+512 & 0.389 & & Xu et al.\ \cite{xu}, product construction\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three earlier papers are close to this work. Xu et al.\ \cite{xu} use the same kind of states and measurements. The 15 settings of \T{15} are half of the 30 bases behind their value $0.730$ in dimension 8. The difference lies in what is scored, as \cref{sec:coverage} explains. They also describe a second step that lowers the threshold and improves the tolerance to noise. Miklin et al.\ \cite{miklin} show that the threshold of any Bell inequality can be made to fall exponentially by running many copies in parallel on one pair of particles, and they include noise. Singh and Cabello \cite{singh} reduce the number of settings of such tests by random choice.
+
+Our search of the literature was targeted and not exhaustive. We would be glad to hear of earlier results that we missed.
+
+\section{The model}\label{sec:model}
+
+Let $n$ be 3 or 4 and $d=2^n$. The two parties share $n$ pairs of qubits in the state $\ket\Phi=d^{-1/2}\sum_i\ket{i}\ket{i}$, mixed with white noise of weight $\varepsilon$:
+\begin{equation}\label{eq:state}
+ \rho=(1-\varepsilon)\,\ket\Phi\bra\Phi+\varepsilon\,\frac{I}{d^2}.
+\end{equation}
+
+\emph{Settings.} A Pauli string is a tensor product of $n$ matrices from $\{I,X,Y,Z\}$. We only use strings with an even number of $Y$'s, which are real symmetric matrices. A setting is a set of $n$ independent commuting strings. Measuring it means measuring all of them jointly, so there are $d$ possible results. The products of the $n$ strings form a group of $d$ strings up to sign, and the result assigns a value $\pm1$ to each of them. Both parties use the same list of $m$ settings.
+
+\emph{Loss.} Each party gets no result with probability $1-\eta$, independently of the other party and of the setting. All $n$ qubits of a party are lost together. No trial is dropped.
+
+\emph{Comparison of results.} Let $A$ and $B$ be the settings of the two parties, and let $g_{AB}$ be the number of strings that lie in both groups, up to sign and including the identity. If both parties get a result, we say that the results \emph{agree} if they assign the same value to each of these strings. Otherwise they \emph{disagree}. For $A=B$, agreement means the same result.
+
+Since $P\otimes P\,\ket\Phi=\ket\Phi$ for every real string $P$, results always agree when there is no noise. White noise makes the products of the shared values uniformly random, and all of them are $+1$ with probability $1/g_{AB}$. Hence
+\begin{equation}\label{eq:agree}
+ \Pr(\text{both get a result and agree})=\eta^2\Bigl(1-\varepsilon+\frac{\varepsilon}{g_{AB}}\Bigr).
+\end{equation}
+
+\emph{Inequalities.} An inequality is given by weights $w^+_{AB}$ for agreement, $w^-_{AB}$ for disagreement, and a weight $c$ for each single result:
+\begin{equation}\label{eq:ineq}
+ \begin{split}
+ &\sum_{A,B}\bigl(w^+_{AB}\Pr(\text{agree}\mid A,B)+w^-_{AB}\Pr(\text{disagree}\mid A,B)\bigr)\\
+ &\qquad+c\sum_A\Pr(\text{result}\mid A)+c\sum_B\Pr(\text{result}\mid B)\;\le\;L .
+ \end{split}
+\end{equation}
+Here agreement and disagreement include the condition that both parties get a result. By \cref{eq:agree} the quantum value of the left side is $a\eta^2+2mc\,\eta$ with
+\begin{equation}\label{eq:quantum}
+ a=\sum_{A,B}\Bigl[w^-_{AB}+(w^+_{AB}-w^-_{AB})\Bigl(1-\varepsilon+\frac{\varepsilon}{g_{AB}}\Bigr)\Bigr].
+\end{equation}
+A local model is a mixture of deterministic strategies. In such a strategy each party assigns to each setting either one of the $d$ results or no result. So \cref{eq:ineq} holds for all local models if it holds for these finitely many strategies. The threshold is the positive solution of $a\eta^2+2mc\,\eta=L$.
+
+\section{The 24-setting inequality}\label{sec:t24}
+
+The 24 settings on four qubit pairs are listed in Appendix~\ref{app:settings}. They form two families of 12, and each family is divided into three groups of four. All settings of one family contain the string $YIYZ$, and all settings of the other contain $XXZI$. Two different settings of the same family have three strings in common besides the identity. Settings of different families have one.
+
+\begin{theorem}\label{thm:t24}
+Every local model satisfies
+\begin{equation}\label{eq:t24}
+ 3\,a_1-15\,b_1-16\,b_2-10\,b_3-6\,b_4\le96,
+\end{equation}
+where $a_1$ is the sum of the probabilities of agreement and $b_1,\dots,b_4$ are the sums of the probabilities of disagreement over the following ordered pairs of settings:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item the 192 pairs from the same family and different groups,
+\item the 72 pairs of different settings from the same group,
+\item the 288 pairs from different families,
+\item the 24 pairs of equal settings.
+\end{enumerate}
+The bound $96$ is attained by a local strategy. The quantum value is $(576-5031\,\varepsilon)\,\eta^2$, so \cref{eq:t24} is violated whenever
+\[
+ \eta>\sqrt{\frac{96}{576-5031\,\varepsilon}}.
+\]
+This threshold is $1/\sqrt6$ for $\varepsilon=0$ and lies between $0.42733$ and $0.42734$ for $\varepsilon=0.01$.
+\end{theorem}
+
+\begin{proof}
+The local bound is proved by exhaustive search, see \cref{sec:proof}. For the quantum value, the first two classes have $g_{AB}=4$, the third has $g_{AB}=2$ and the fourth has $g_{AB}=16$. Without noise only $a_1=192\,\eta^2$ contributes, which gives $576\,\eta^2$. For completely random results the left side of \cref{eq:t24}, divided by $\eta^2$, is
+\[
+ 192\Bigl(\frac34-\frac{45}4\Bigr)-72\cdot12-288\cdot5-24\cdot\frac{45}8=-2016-864-1440-135=-4455 .
+\]
+The quantum value is therefore $\bigl((1-\varepsilon)\,576-\varepsilon\,4455\bigr)\eta^2$.
+\end{proof}
+
+The inequality has no terms for single results. At full efficiency it is violated for noise up to $480/5031\approx9.5\%$, and at $\eta=0.499$ up to $3.8\%$.
+
+\subsection*{Why two families help}
+Only pairs in the same family are rewarded. Take one family alone and drop all other terms. Then the largest local value is $96$ and the quantum value is $288\,\eta^2$, so the threshold is $1/\sqrt3$. This is the same threshold as for \T{12} in dimension 8. With both families the quantum value doubles. The local bound stays at $96$. Results that score on one family conflict with results that score on the other, and the terms $-10\,b_3$ punish these conflicts, so a local strategy cannot gain by serving both. In this sense the families exclude each other, and the threshold drops from $1/\sqrt3$ to $1/\sqrt6$.
+
+Three families that exclude each other in pairs would give $1/3$. In a numerical search over all $642{,}600$ families of this type in dimension 16 we found no such triple. This search is not part of the verified results.
+
+\section{Three qubit pairs}\label{sec:t15}
+
+There are 35 real Pauli strings on three qubits besides the identity. The 15 settings of \T{15} contain seven of them each. They have a simple geometry.
+
+\begin{proposition}\label{prop:geometry}
+The 15 settings of \T{15} can be identified with the points of the projective space $\PG$, and the 35 strings with its lines, such that a string belongs to a setting exactly when the line contains the point. In particular, two different settings share exactly one string, namely the line through the two points.
+\end{proposition}
+
+This was checked by computer, by giving each setting a nonzero vector in $\F_2^4$. The settings of \T{12} are the points outside a line, and those of \T{10} are the points outside a set of five points, no three of which lie on a line (an elliptic quadric). \Cref{tab:weights} lists the weights of all inequalities.
+
+\begin{table}
+\caption{The inequalities. For each class of ordered pairs of settings the table gives the number $g$ of shared strings (including the identity), the number of pairs, and the weights for agreement and disagreement. The column $c$ is the weight of a single result and $L$ is the exact local maximum. In \T{12} the rewarded pairs join different groups of four, as in \T{24S}. The files in the repository say which pairs belong to which class.}\label{tab:weights}
+\begin{tabular}{lrrrrrr}
+\toprule
+Test & $g$ & Pairs & Agree & Disagree & $c$ & $L$\\
+\midrule
+\T{10} & 2 & 30 & $1$ & $-2$ & 0 & 12\\
+ & 2 & 60 & $0$ & $-2$\\
+\midrule
+\T{12} & 2 & 96 & $3$ & $-15$ & 0 & 96\\
+ & 2 & 36 & $0$ & $-16$\\
+ & 8 & 12 & $0$ & $-3$\\
+\midrule
+\T{15} & 2 & 210 & $7$ & $-53$ & 0 & 336\\
+ & 8 & 15 & $-7$ & $-14$\\
+\midrule
+\T{15}, no noise & 2 & 210 & $7$ & $-35$ & $-24$ & 0\\
+ & 8 & 15 & $-1$ & $-35$\\
+\midrule
+\T{30} & 1 & 240 & $5$ & & $-12$ & 720\\
+ & 2 & 420 & $13$ & $-72$\\
+ & 4 & 210 & $-7$ & $-54$\\
+ & 8 & 30 & $-20$ & $14$\\
+\midrule
+\T{18} & 2 & 144 & $37$ & $-331$ & $-101$ & 1788\\
+ & 4 & 132 & $68$ & $-400$\\
+ & 4 & 30 & $79$ & $-289$\\
+ & 16 & 12 & $-51$ & $-110$\\
+ & 16 & 6 & $-46$ & $-46$\\
+\midrule
+\T{24S} & 4 & 192 & $3$ & $-15$ & 0 & 96\\
+ & 4 & 72 & $0$ & $-16$\\
+ & 2 & 288 & $0$ & $-10$\\
+ & 16 & 24 & $0$ & $-6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:all}
+For each row group of \cref{tab:weights} the number $L$ is the largest value of the left side of \cref{eq:ineq} over all local models. The thresholds are those of \cref{tab:main}, rounded up.
+\end{theorem}
+
+Two inequalities belong to the 15 settings. The first is better for noise above about $0.25\%$, the second for less noise. The threshold of \T{30} at $1\%$ noise is $0.49818$, so three entangled qubit pairs are enough for a violation below $50\%$ efficiency with $1\%$ noise.
+
+Some weights look odd. In \T{30}, for example, equal results for equal settings are punished. This is what the optimization produced, and it does no harm. An inequality only has to hold for all local models, and its quantum value was computed with the same weights.
+
+\begin{proposition}\label{prop:exact}
+Without noise, the correlations of the 15 settings have a local model if and only if $\eta\le48/97$.
+\end{proposition}
+
+\begin{proof}
+The second inequality for \T{15} has quantum value $1455\,\eta^2-720\,\eta$ and local bound $0$, so it is violated for $\eta>720/1455=48/97$. For the converse it is enough to give a local model at $\eta=48/97$, because a party can always discard further results at random.
+
+Consider two deterministic strategies. In the first, one party answers 6 settings, the other party answers 8 different settings, and all 48 pairs of results agree. In the second, both parties give the same results for the same 8 settings, and all 64 pairs agree. Such strategies exist and are listed in the file \texttt{T15\_local\_model.json}. Use the first with probability $5040/9409$, the second with probability $4320/9409$, and no results at all with the remaining probability $49/9409$. Then average over the symmetries of the test and over exchanging the parties.
+
+The symmetry group maps every result of every setting to every other one, and it has exactly four orbits on pairs of results. They are given by whether the settings are equal and whether the results agree. The averaged model is therefore fixed by the expected number of single results and of pairs of results in each orbit, summed over all settings. There are no disagreements, and with $\eta^2=2304/9409$ the other numbers are
+\begin{align*}
+ \text{different settings, agree:}&\quad\frac{48\cdot5040+56\cdot4320}{9409}=\frac{483840}{9409}=210\,\eta^2,\\
+ \text{equal settings, agree:}&\quad\frac{8\cdot4320}{9409}=\frac{34560}{9409}=15\,\eta^2,\\
+ \text{single results:}&\quad\frac{14\cdot5040+16\cdot4320}{9409}=\frac{139680}{9409}=30\,\eta .
+\end{align*}
+These are the quantum values. The probabilities of the events in which one or both results are missing follow from them.
+\end{proof}
+
+The two facts about the symmetry group and the two strategies were checked by computer.
+
+\section{A general bound and a product rule}\label{sec:coverage}
+
+The following bound explains why it helps to score all pairs of settings. It holds for any bases and not only for Pauli measurements. Take $N$ orthonormal bases of $\C^d$. One party measures them on its half of $\ket\Phi$, and the other party measures the complex conjugate bases. Results that correspond to orthogonal vectors never occur together.
+
+Choose a set $S$ of settings for the first party, a set $T$ for the second party, and one vector from the basis of each chosen setting. Call the choice \emph{free of contradictions} if no vector chosen by the first party is orthogonal to a vector chosen by the second. Define
+\[
+ \kappa=\max\frac{\sqrt{\abs S\abs T}}{N},
+\]
+where the maximum is taken over all choices that are free of contradictions.
+
+\begin{theorem}\label{thm:coverage}
+Without noise, the correlations of these $N$ bases have no local model if $\eta>\kappa$.
+\end{theorem}
+
+\begin{proof}
+For each ordered pair of settings score $+1$ if both parties get a result and the two vectors are not orthogonal, and $-(N-1)$ if they are orthogonal. In quantum theory orthogonal results do not occur, so the total is $\eta^2N^2$.
+
+Now take a deterministic strategy in which the parties answer the sets $S$ and $T$. Suppose that some chosen vector of one party is orthogonal to at least one chosen vector of the other. This vector contributes at most $(N-1)-(N-1)=0$ to the score, so the score does not decrease if the party stops answering this setting. After finitely many such steps the strategy is free of contradictions, and its score is $\abs S\abs T\le\kappa^2N^2$. This bounds all local models. If $\eta>\kappa$, the quantum score is larger.
+\end{proof}
+
+For the settings of this paper two results are orthogonal exactly when they disagree. An exhaustive search gives
+\[
+ \kappa=\tfrac7{10},\quad \tfrac23,\quad \tfrac8{15},\quad \tfrac{\sqrt{84}}{18}\approx0.509,\quad \tfrac{\sqrt{130}}{24}\approx0.475
+\]
+for the settings of \T{10}, \T{12}, \T{15}, \T{18} and \T{24S}. The inequalities of \cref{tab:weights} do better, because their weights were optimized.
+
+Xu et al.\ \cite{xu} score coincidences of the same vector and obtain a threshold of the form $\sqrt{\alpha/\vartheta}$, where $\alpha$ and $\vartheta$ are the independence number and the Lov\'asz number of the orthogonality graph. In dimension 8 this gives $\sqrt{8/15}\approx0.730$. Scoring all pairs removes the square root: half of the same bases already give $\kappa=8/15\approx0.533$.
+
+\begin{theorem}\label{thm:product}
+Let two lists of $N_1$ and $N_2$ bases in dimensions $d_1$ and $d_2$ have coverage numbers $\kappa_1$ and $\kappa_2$. The $N_1N_2$ product bases in dimension $d_1d_2$ have coverage number $\kappa_1\kappa_2$.
+\end{theorem}
+
+\begin{proof}
+Two product vectors are orthogonal if and only if they are orthogonal in at least one factor. The product of two choices that are free of contradictions is again free of contradictions, so the coverage number is at least $\kappa_1\kappa_2$. Conversely, take a choice for the product bases with sets $S$ and $T$. Let $S_i$ and $T_i$ be the sets of settings of factor $i$ that occur in them. For each setting in $S_1$ select one element of $S$ in which it occurs, and take the first factor of the vector chosen there. Do the same for $S_2$, $T_1$ and $T_2$. Every vector chosen for $S$ is nonorthogonal to every vector chosen for $T$, hence also in each factor. So the selected vectors are free of contradictions, and $\abs{S_i}\abs{T_i}\le\kappa_i^2N_i^2$. Since $S\subseteq S_1\times S_2$ and $T\subseteq T_1\times T_2$, we get $\abs S\abs T\le\kappa_1^2\kappa_2^2N_1^2N_2^2$.
+\end{proof}
+
+\begin{corollary}
+For every $k\ge1$ there is a test in dimension $8^k$ with $15^k$ settings per party whose threshold without noise is at most $(8/15)^k$.
+\end{corollary}
+
+This gives $0.285$ in dimension 64 with 225 settings and $0.152$ in dimension 512 with 3375 settings. We did not optimize these product tests, and we did not study how much noise they allow.
+
+\section{How the local bounds are proved}\label{sec:proof}
+
+A deterministic strategy for $m$ settings has $(d+1)^m$ possibilities per party, for example $17^{24}$ for \T{24S}. The search uses three facts.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If one party's strategy is fixed, the best reply of the other party can be found separately for each setting. So only one party has to be enumerated.
+\item The set of settings that this party answers needs to be considered only up to the symmetries of the inequality. For \T{24S} the $2^{24}$ sets fall into 3830 classes. Every symmetry is checked entry by entry on the table of scores before it is used.
+\item For a fixed set, the results are chosen one setting at a time. After each choice the program computes an upper bound on everything that can still be reached. If this is at most $L$, the branch is closed.
+\end{enumerate}
+All numbers are integers. The quantum values are computed as exact fractions from the matrices of the Pauli strings. For each inequality the program is also run with $L-1$, and it then finds a strategy with value $L$. So the bounds are exact, and the program does find violations when there are any.
+
+A second program was written by a separate AI agent, which had only the specification and the data files. It confirmed every inequality, repeated the proofs for 10, 12 and 15 settings without using any symmetry, and for 10 and 12 settings also enumerated all strategies without closing any branch, in the case of 12 settings up to a relabeling of the results. On \T{24S} the first program visits $5{,}647{,}861$ nodes and the second $706{,}500$. On \T{30} the numbers are $1.7\cdot10^9$ and $3.8\cdot10^8$. We ran both programs again for this release, except for the first program on \T{30}, which takes several hours of processor time.
+
+Both programs come from the same AI model, so a shared error is possible. The specification takes one page, and we encourage others to write a third program.
+
+\section{Noise and the number of trials}\label{sec:noise}
+
+The numbers in this section are numerical evaluations of the model in \cref{sec:model}. They are not experimental data.
+
+\Cref{fig:noise} shows the thresholds as a function of the noise. For qubits the threshold rises steeply at first, because the best state without noise is almost unentangled. The tests in this paper use maximally entangled states, and their thresholds rise by about $0.01$ to $0.02$ for the first percent of noise. Part of this difference comes from the dimension, since white noise is spread over more results. If the qubit test is embedded in dimension 16 with noise as in \cref{eq:state}, its threshold at $1\%$ is still $0.708$.
+
+\begin{figure}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth, height=7.2cm,
+  xlabel={White noise (\%)}, ylabel={Efficiency needed},
+  xmin=0, xmax=3, ymin=0.38, ymax=0.82,
+  ytick={0.4,0.5,0.6,0.7,0.8}, xtick={0,0.5,1,1.5,2,2.5,3},
+  axis lines=left, grid=major, grid style={gray!20},
+  tick label style={font=\small}, label style={font=\small},
+  clip=false, no markers, every axis plot/.append style={line width=1.1pt},
+]
+\addplot[gray!70!black,densely dashed] table[col sep=comma,x=noise_percent,y=qubit]{../model/noise_curve.csv};
+\addplot[blue!45!cyan!80!black] table[col sep=comma,x=noise_percent,y=T12]{../model/noise_curve.csv};
+\addplot[blue!65!black] table[col sep=comma,x=noise_percent,y=T15]{../model/noise_curve.csv};
+\addplot[red!75!black] table[col sep=comma,x=noise_percent,y=T24S]{../model/noise_curve.csv};
+\node[font=\small,anchor=south east,gray!50!black] at (axis cs:2.9,0.785) {two qubits};
+\node[font=\small,anchor=south east,blue!45!cyan!70!black] at (axis cs:2.9,0.618) {12 settings, $d=8$};
+\node[font=\small,anchor=south east,blue!65!black] at (axis cs:2.9,0.536) {15 settings, $d=8$};
+\node[font=\small,anchor=north west,red!75!black] at (axis cs:1.75,0.437) {24 settings, $d=16$};
+\end{axis}
+\end{tikzpicture}
+\caption{Efficiency above which the tests are violated, as a function of white noise. The curves for \T{12}, \T{15} and \T{24S} follow from the proved inequalities. The curve for two qubits is a numerical optimization over states and settings.}\label{fig:noise}
+\end{figure}
+
+\Cref{tab:trials} gives the approximate number of trials after which local models are rejected at level $p=10^{-6}$. The settings are drawn uniformly in each trial. The test statistic is a product of factors $1+\lambda(Y-L)$, where $Y$ is the score of one trial, scaled so that its mean is the left side of \cref{eq:ineq}. For every local model this product is a nonnegative supermartingale, even if the model uses the results of all earlier trials. By Ville's inequality it exceeds $10^6$ with probability at most $10^{-6}$. The table shows $\ln(10^6)$ divided by the mean growth of the logarithm per trial, with the best $\lambda$.
+
+\begin{table}
+\caption{Approximate number of trials to reject local models at level $p=10^{-6}$ with $1\%$ white noise. A dash means that the efficiency is below the threshold.}\label{tab:trials}
+\begin{tabular}{lrrrr}
+\toprule
+Efficiency & \T{12} & \T{15} & \T{24S} & Two qubits\\
+\midrule
+0.45 & -- & -- & 69{,}000 & --\\
+0.50 & -- & -- & 8{,}700 & --\\
+0.55 & -- & 8{,}200 & 3{,}800 & --\\
+0.60 & 100{,}000 & 2{,}300 & 2{,}300 & --\\
+0.75 & 850 & 610 & 940 & 5{,}100{,}000\\
+0.80 & 590 & 470 & 770 & 62{,}000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+White noise on the whole state is a simple model. If instead each of the qubit pairs separately has $1\%$ white noise, the thresholds are higher: $0.608$ for \T{12}, $0.525$ for \T{15} and $0.474$ for \T{24S}.
+
+\section{Limits and open questions}\label{sec:limits}
+
+\emph{Experiments.} The model needs three or four entangled qubit pairs that are carried by one pair of particles, for example photons entangled in several degrees of freedom. Then the loss of one particle removes all qubits of a party together. If every qubit pair had its own photons, the losses would multiply. Each party also needs a complete joint measurement with 8 or 16 results, in bases that are entangled across the qubits. We do not know of an experiment that does this with the required quality.
+
+\emph{Applications.} A violation at low efficiency does not by itself give a secure key or certified randomness at that efficiency. We make no claim about either.
+
+\emph{Optimality.} Apart from \cref{prop:exact} we do not claim that any threshold is optimal. Better weights, settings or states may exist. In numerical searches with more settings we found candidates near $0.39$ at $1\%$ noise in dimension 8, with 135 settings, and near $0.40$ in dimension 16, with 33 settings. Their local bounds are not proved, and heuristic searches of this kind can miss good local strategies, so these numbers are only hints.
+
+\section{How this paper was made}\label{sec:ai}
+
+AI did most of the research and writing. Anthropic's Claude Opus 5.6 found the inequalities, proved the theorems and wrote the first program. A separate agent with the same model wrote the second program. Claude also wrote the paper and prepared this release. The author directed the work and takes responsibility for it. No human expert has reviewed the paper.
+
+The data files, both programs and instructions are at \url{https://github.com/frostlinex/noise-tolerant-bell-tests}. The command \texttt{sh verify\_all.sh} checks \cref{thm:t24}, \cref{thm:all} without \T{30}, \cref{prop:geometry,prop:exact} and the values of $\kappa$. An option adds \T{30}.
+
+\appendix
+\section{Settings}\label{app:settings}
+
+\Cref{tab:s15} lists the settings of \T{15} and \cref{tab:s24} those of \T{24S}. Each setting is given by strings that are measured jointly. The letters stand for the Pauli matrices on qubits 1 to 3 or 1 to 4. The other settings are in the data files.
+
+\begin{table}[h]
+\caption{The 15 settings on three qubit pairs.}\label{tab:s15}
+\small
+\input{settings15}
+\end{table}
+
+\begin{table}[h]
+\caption{The 24 settings on four qubit pairs. Every setting of family A also contains the string \texttt{YIYZ}, and every setting of family B also contains \texttt{XXZI}.}\label{tab:s24}
+\small
+\input{settings24}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ch}
+J. F. Clauser and M. A. Horne,
+\emph{Experimental consequences of objective local theories},
+Phys. Rev. D \textbf{10} (1974), 526--535, \doi{10.1103/PhysRevD.10.526}.
+
+\bibitem{eberhard}
+P. H. Eberhard,
+\emph{Background level and counter efficiencies required for a loophole-free Einstein--Podolsky--Rosen experiment},
+Phys. Rev. A \textbf{47} (1993), R747--R750, \doi{10.1103/PhysRevA.47.R747}.
+
+\bibitem{massar}
+S. Massar,
+\emph{Nonlocality, closing the detection loophole, and communication complexity},
+Phys. Rev. A \textbf{65} (2002), 032121, \arxiv{quant-ph/0109008}.
+
+\bibitem{mbv}
+I. M\'arton, E. Bene and T. V\'ertesi,
+\emph{Bounding the detection efficiency threshold in Bell tests using multiple copies of the maximally entangled two-qubit state carried by a single pair of particles},
+Phys. Rev. A \textbf{107} (2023), 022205, \arxiv{2103.10413}.
+
+\bibitem{miklin}
+N. Miklin, A. Chaturvedi, M. Bourennane, M. Paw\l owski and A. Cabello,
+\emph{Exponentially decreasing critical detection efficiency for any Bell inequality},
+Phys. Rev. Lett. \textbf{129} (2022), 230403, \arxiv{2204.11726}.
+
+\bibitem{osman}
+L. Osman,
+\emph{Symmetric bipartite Bell violation below 50\% detection efficiency in local dimension 8},
+Zenodo, 26 December 2026, \doi{10.5281/zenodo.25645185}.
+
+\bibitem{singh}
+J. Singh and A. Cabello,
+\emph{Loophole-free Bell tests with randomly chosen subsets of measurement settings},
+Phys. Rev. A \textbf{109} (2024), 022204, \arxiv{2309.00442}.
+
+\bibitem{vpb}
+T. V\'ertesi, S. Pironio and N. Brunner,
+\emph{Closing the detection loophole in Bell experiments using qudits},
+Phys. Rev. Lett. \textbf{104} (2010), 060401, \arxiv{0909.3171}.
+
+\bibitem{xu}
+Z.-P. Xu, J. Steinberg, J. Singh, A. J. L\'opez-Tarrida, J. R. Portillo and A. Cabello,
+\emph{Graph-theoretic approach to Bell experiments with low detection efficiency},
+Quantum \textbf{7} (2023), 922, \arxiv{2205.05098}.
+
+\end{thebibliography}
+
+\end{document}

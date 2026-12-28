@@ -1,0 +1,10 @@
+First planted run (all patterns). The T15_noiseless line is invalid: a harness bug recorded negative values as 0 (see REPORT.md); fixed and rerun in plant_*.log.
+PLANTED T10: 3148 strategy patterns with values 6..12 (claimed bound 12), both sides checked, missed: 0, nodes 41290
+PLANTED T12: 4752 strategy patterns with values 48..96 (claimed bound 96), both sides checked, missed: 0, nodes 94320
+PLANTED T15: 6859 strategy patterns with values 175..336 (claimed bound 336), both sides checked, missed: 0, nodes 471419
+PLANTED T15_noiseless: 3421 strategy patterns with values 0..0 (claimed bound 0), both sides checked, missed: 4639, nodes 132264
+PLANTED T24S: 3668 strategy patterns with values 48..96 (claimed bound 96), both sides checked, missed: 0, nodes 189583
+PLANTED T18: 6491 strategy patterns with values 902..1788 (claimed bound 1788), both sides checked, missed: 0, nodes 1678302
+PLANTED T24: 4147 strategy patterns with values 1503..2992 (claimed bound 2992), both sides checked, missed: 0, nodes 103517062
+PLANTED T24_noiseless: 2569 strategy patterns with values 640..1280 (claimed bound 1280), both sides checked, missed: 0, nodes 16641615
+PLANTED T30: 8971 strategy patterns with values 400..720 (claimed bound 720), both sides checked, missed: 0, nodes 197350528

@@ -1,0 +1,10 @@
+T15_noiseless: m=15 K=8 click=-24 claimed=0 | verified generators=12, setting group order=20160, kernel order=64 | subset orbits=46 covering 32768 = 2^15 subsets | 16-bit magnitude <= 1367 | wlog=1 mode=prove beta=-1 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0      43            0              0              0     0.00
+    14       1           15              8              8     0.00
+    15       1            1             14             14     0.00
+  total nodes=22 bound evaluations=1533 cpu=0.00 s wall=0.05 s; subsets covered by finished jobs=16
+  STRATEGY value 0 (re-evaluated 0)
+  F 0 0 0 0 0 0 2 0 0 0 4 0 4 1 -1
+  G 0 0 0 0 0 0 2 0 0 0 4 0 4 1 -1
+RESULT T15_noiseless EXCEEDS beta=-1: value 0

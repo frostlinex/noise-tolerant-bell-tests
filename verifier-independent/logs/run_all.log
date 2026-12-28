@@ -1,0 +1,45 @@
+== 0 build, input checksums
+  [3 s]
+== 1 settings, quantum numbers, symmetries
+  ok    logs/check_settings.log: ALL SETTINGS CHECKS PASSED
+  ok    logs/check_quantum.log: ALL QUANTUM CHECKS PASSED
+  [11 s]
+== 2 exhaustive proofs (beta = claimed bound) and positive controls (beta = claimed bound - 1)
+  ok    logs/prove_T10.log: RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  ok    logs/control_T10.log: RESULT T10 EXCEEDS beta=11: value 12
+  ok    logs/prove_T12.log: RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/control_T12.log: RESULT T12 EXCEEDS beta=95: value 96
+  ok    logs/prove_T15_noiseless.log: RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+  ok    logs/control_T15_noiseless.log: RESULT T15_noiseless EXCEEDS beta=-1: value 0
+  ok    logs/prove_T15.log: RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  ok    logs/control_T15.log: RESULT T15 EXCEEDS beta=335: value 336
+  ok    logs/prove_T18.log: RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788
+  ok    logs/control_T18.log: RESULT T18 EXCEEDS beta=1787: value 1788
+  ok    logs/prove_T24_noiseless.log: RESULT T24_noiseless PROVED: no pair of deterministic strategies scores more than 1280
+  ok    logs/control_T24_noiseless.log: RESULT T24_noiseless EXCEEDS beta=1279: value 1280
+  ok    logs/prove_T24.log: RESULT T24 PROVED: no pair of deterministic strategies scores more than 2992
+  ok    logs/control_T24.log: RESULT T24 EXCEEDS beta=2991: value 2992
+  ok    logs/prove_T24S.log: RESULT T24S PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/control_T24S.log: RESULT T24S EXCEEDS beta=95: value 96
+  ok    logs/prove_T30.log: RESULT T30 PROVED: no pair of deterministic strategies scores more than 720
+  ok    logs/control_T30.log: RESULT T30 EXCEEDS beta=719: value 720
+  ok    logs/check_strategies.log: ALL BOUNDS ATTAINED BY EXPLICIT STRATEGIES
+  ok    logs/check_coverage.log: COVERAGE COMPLETE
+  ok    logs/negative_tests.log: NEGATIVE TESTS PASSED
+  [105 s]
+== 3 prover against brute force on small instances (4 lanes)
+  ok    logs/validate_pairs.log: VALIDATE pairs  seed=1: 16 instances, 7 with maximum > 0, 96 prover runs, all equal to brute force; maxima range 0..21; 6.7 s
+  ok    logs/validate_alice.log: VALIDATE alice  seed=3: 24 instances, 17 with maximum > 0, 144 prover runs, all equal to brute force; maxima range 0..330; 11.8 s
+  ok    logs/validate_random_a.log: VALIDATE random seed=2: 150 instances, 112 with maximum > 0, 900 prover runs, all equal to brute force; maxima range 0..1005; 31.4 s
+  ok    logs/validate_random_b.log: VALIDATE random seed=5: 100 instances, 83 with maximum > 0, 600 prover runs, all equal to brute force; maxima range 0..945; 20.7 s
+  ok    logs/validate_large.log: VALIDATE large  seed=4: 9 instances, 8 with maximum > 0, 54 prover runs, all equal to brute force; maxima range 0..1088; 54.9 s
+  [160 s]
+== 4 complete enumeration without any bounding: T10 (all 9^10 strategies), T12 (all up to Pauli relabelling)
+  ok    logs/brute_T10.log: BRUTE_ALICE T10 MAX 12 strategies_enumerated=3486784401 relabellings=0
+  ok    logs/brute_T12.log: BRUTE_ALICE T12 MAX 96 strategies_enumerated=4412961713 relabellings=64
+  [216 s]
+== 5 heuristic from below + planted strategies on the full-size tables; bounds-checked builds
+  ok    planted: 9 tests, 0 missed
+  ok    bounds-checked builds: 10 proofs and the T30 planted sample clean
+  [252 s]
+ALL CHECKS PASSED

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Bell tests with few settings that tolerate both loss and noise"
+message: "If you use these inequalities or the programs that check them, please cite them as below."
+type: software
+authors:
+  - given-names: Luqman
+    family-names: Osman
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/frostlinex/noise-tolerant-bell-tests"
+keywords:
+  - Bell inequality
+  - detection loophole
+  - detection efficiency
+  - white noise
+  - computer-assisted proof

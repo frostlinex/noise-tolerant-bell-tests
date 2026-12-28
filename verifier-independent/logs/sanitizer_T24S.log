@@ -1,0 +1,2 @@
+  total nodes=706500 bound evaluations=41782812 cpu=6.64 s wall=10.95 s; subsets covered by finished jobs=16777216
+RESULT T24S PROVED: no pair of deterministic strategies scores more than 96

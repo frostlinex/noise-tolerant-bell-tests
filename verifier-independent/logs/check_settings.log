@@ -1,0 +1,10 @@
+T10            m=10 outcomes=8  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T12            m=12 outcomes=8  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T15_noiseless  m=15 outcomes=8  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T15            m=15 outcomes=8  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T18            m=18 outcomes=16  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T24_noiseless  m=24 outcomes=16  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T24            m=24 outcomes=16  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T24S           m=24 outcomes=16  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+T30            m=30 outcomes=8  commute=True independent=True evenY=True rank_one=True shared_order_ok=True born_support_equals_agree=True distinct_settings=True integer_weights=True exchange_symmetric=True  => OK
+ALL SETTINGS CHECKS PASSED

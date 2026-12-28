@@ -1,0 +1,12 @@
+T15: m=15 K=8 click=0 claimed=336 | verified generators=12, setting group order=20160, kernel order=64 | subset orbits=46 covering 32768 = 2^15 subsets | 16-bit magnitude <= 1799 | wlog=1 mode=prove beta=335 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0      39            1              1              1     0.00
+     1       1           15              1              1     0.00
+     2       1          105              1              1     0.00
+     3       2          455              2              1     0.00
+     4       3         1365             12              4     0.00
+  total nodes=17 bound evaluations=286 cpu=0.00 s wall=0.05 s; subsets covered by finished jobs=1941
+  STRATEGY value 336 (re-evaluated 336)
+  F 0 0 -1 0 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1
+  G 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1
+RESULT T15 EXCEEDS beta=335: value 336

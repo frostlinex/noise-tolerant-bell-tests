@@ -1,0 +1,20 @@
+T15: m=15 K=8 click=0 claimed=336 | verified generators=12, setting group order=20160, kernel order=64 | subset orbits=46 covering 32768 = 2^15 subsets | 16-bit magnitude <= 1799 | wlog=1 mode=prove beta=336 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0       1            1              1              1     0.00
+     1       1           15              1              1     0.00
+     2       1          105              1              1     0.00
+     3       2          455              2              1     0.00
+     4       3         1365             11              4     0.00
+     5       4         3003             40             14     0.00
+     6       5         5005             81             20     0.00
+     7       6         6435            208             54     0.00
+     8       6         6435            298             78     0.00
+     9       5         5005            511            113     0.00
+    10       4         3003            471            148     0.00
+    11       3         1365            808            282     0.00
+    12       2          455           1689            952     0.00
+    13       1          105            951            951     0.00
+    14       1           15            674            674     0.00
+    15       1            1            208            208     0.00
+  total nodes=5955 bound evaluations=176063 cpu=0.00 s wall=0.04 s; subsets covered by finished jobs=32768
+RESULT T15 PROVED: no pair of deterministic strategies scores more than 336

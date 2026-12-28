@@ -1,0 +1,61 @@
+== 0 build, input checksums
+  [5 s]
+== 1 settings, quantum numbers, symmetries
+  ok    logs/check_settings.log: ALL SETTINGS CHECKS PASSED
+  ok    logs/check_quantum.log: ALL QUANTUM CHECKS PASSED
+  [18 s]
+== 2 exhaustive proofs (beta = claimed bound) and positive controls (beta = claimed bound - 1)
+  ok    logs/prove_T10.log: RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  ok    logs/control_T10.log: RESULT T10 EXCEEDS beta=11: value 12
+  ok    logs/prove_T12.log: RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/control_T12.log: RESULT T12 EXCEEDS beta=95: value 96
+  ok    logs/prove_T15_noiseless.log: RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+  ok    logs/control_T15_noiseless.log: RESULT T15_noiseless EXCEEDS beta=-1: value 0
+  ok    logs/prove_T15.log: RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  ok    logs/control_T15.log: RESULT T15 EXCEEDS beta=335: value 336
+  ok    logs/prove_T18.log: RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788
+  ok    logs/control_T18.log: RESULT T18 EXCEEDS beta=1787: value 1788
+  ok    logs/prove_T24_noiseless.log: RESULT T24_noiseless PROVED: no pair of deterministic strategies scores more than 1280
+  ok    logs/control_T24_noiseless.log: RESULT T24_noiseless EXCEEDS beta=1279: value 1280
+  ok    logs/prove_T24.log: RESULT T24 PROVED: no pair of deterministic strategies scores more than 2992
+  ok    logs/control_T24.log: RESULT T24 EXCEEDS beta=2991: value 2992
+  ok    logs/prove_T24S.log: RESULT T24S PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/control_T24S.log: RESULT T24S EXCEEDS beta=95: value 96
+  ok    logs/prove_T30.log: RESULT T30 PROVED: no pair of deterministic strategies scores more than 720
+  ok    logs/control_T30.log: RESULT T30 EXCEEDS beta=719: value 720
+  ok    logs/check_strategies.log: ALL BOUNDS ATTAINED BY EXPLICIT STRATEGIES
+  [206 s]
+== 3 prover against brute force on small instances (4 lanes)
+  ok    logs/validate_pairs.log: VALIDATE pairs  seed=1: 16 instances, 7 with maximum > 0, 96 prover runs, all equal to brute force; maxima range 0..21; 9.9 s
+  ok    logs/validate_alice.log: VALIDATE alice  seed=3: 24 instances, 17 with maximum > 0, 144 prover runs, all equal to brute force; maxima range 0..330; 20.9 s
+  ok    logs/validate_random_a.log: VALIDATE random seed=2: 150 instances, 112 with maximum > 0, 900 prover runs, all equal to brute force; maxima range 0..1005; 48.9 s
+  ok    logs/validate_random_b.log: VALIDATE random seed=5: 100 instances, 83 with maximum > 0, 600 prover runs, all equal to brute force; maxima range 0..945; 34.1 s
+  ok    logs/validate_large.log: VALIDATE large  seed=4: 9 instances, 8 with maximum > 0, 54 prover runs, all equal to brute force; maxima range 0..1088; 168.6 s
+  [375 s]
+== 4 complete enumeration without any bounding: T10 (all 9^10 strategies), T12 (all up to Pauli relabelling)
+  ok    logs/brute_T10.log: BRUTE_ALICE T10 MAX 12 strategies_enumerated=3486784401 relabellings=0
+  ok    logs/brute_T12.log: BRUTE_ALICE T12 MAX 96 strategies_enumerated=4412961713 relabellings=64
+  [507 s]
+== 5 heuristic from below + planted strategies on the full-size tables; bounds-checked builds
+  ok    planted: 9 tests, 0 missed
+  ok    bounds-checked builds: 10 proofs and the T30 planted sample clean
+  [580 s]
+== 6 proofs again without any use of symmetry (T10, T12, T15*: none at all; T18: no setting permutations)
+  ok    logs/prove_nosym_T10.log: RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  ok    logs/prove_nosym_T12.log: RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/prove_nosym_T15_noiseless.log: RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+  ok    logs/prove_nosym_T15.log: RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  ok    logs/prove_nosym_T18.log: RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788
+  [628 s]
+== 7 proofs again without the |S|<=|T| argument
+  ok    logs/prove_nowlog_T10.log: RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  ok    logs/prove_nowlog_T12.log: RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/prove_nowlog_T15_noiseless.log: RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+  ok    logs/prove_nowlog_T15.log: RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  ok    logs/prove_nowlog_T18.log: RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788
+  ok    logs/prove_nowlog_T24_noiseless.log: RESULT T24_noiseless PROVED: no pair of deterministic strategies scores more than 1280
+  ok    logs/prove_nowlog_T24.log: RESULT T24 PROVED: no pair of deterministic strategies scores more than 2992
+  ok    logs/prove_nowlog_T24S.log: RESULT T24S PROVED: no pair of deterministic strategies scores more than 96
+  ok    logs/prove_nowlog_T30.log: RESULT T30 PROVED: no pair of deterministic strategies scores more than 720
+  [1081 s]
+ALL CHECKS PASSED

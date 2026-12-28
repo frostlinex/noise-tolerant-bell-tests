@@ -1,0 +1,45 @@
+{
+  "title": "Bell tests with few settings that tolerate both loss and noise",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We give two-party Bell inequalities for which the required detection efficiency is low, the number of settings is small, and some white noise is allowed. The states are maximally entangled, and the measurements are joint measurements of commuting Pauli observables. With 24 settings per party on four entangled qubit pairs (local dimension 16) the inequality is violated above efficiency 1/&radic;6 &asymp; 0.408 without noise and above 0.4274 with 1% white noise. With 15 settings on three pairs (dimension 8) the values are 48/97 &asymp; 0.495 and 0.5082. A pair of qubits needs 0.667 and 0.742 in the same model. A general bound and a product rule give (8/15)<sup>k</sup> in dimension 8<sup>k</sup> without noise.</p><p><strong>Verification:</strong> the local bounds are proved by exhaustive computer search in integer arithmetic and confirmed by a second program that was written from the specification alone. Both programs were written by the same AI model. No human expert has reviewed the work.</p><p><strong>Limits:</strong> the results are theoretical. An experiment would need one pair of particles that carries all three or four entangled pairs, and joint measurements with 8 or 16 results.</p><p>AI did most of the research and writing, as described in the paper. The record contains the paper, the data files and both programs.</p>",
+  "creators": [
+    {
+      "name": "Osman, Luqman"
+    }
+  ],
+  "keywords": [
+    "Bell inequality",
+    "detection loophole",
+    "detection efficiency",
+    "white noise",
+    "stabilizer measurements",
+    "computer-assisted proof"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25645185",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2205.05098",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2204.11726",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2103.10413",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}

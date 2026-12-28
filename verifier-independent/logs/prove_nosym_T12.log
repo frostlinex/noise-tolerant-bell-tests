@@ -1,0 +1,17 @@
+T12: m=12 K=8 click=0 claimed=96 | verified generators=0, setting group order=1, kernel order=1 | subset orbits=4096 covering 4096 = 2^12 subsets | 16-bit magnitude <= 414 | wlog=1 mode=prove beta=96 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0       1            1              1              1     0.00
+     1      12           12             12              1     0.00
+     2      66           66             66              1     0.00
+     3     220          220            220              1     0.00
+     4     495          495            495              1     0.00
+     5     792          792         173016            393     0.04
+     6     924          924         603132           1225     0.11
+     7     792          792        1266264           2505     0.21
+     8     495          495        1088999           4425     0.21
+     9     220          220         705532           5257     0.17
+    10      66           66         418802          10889     0.12
+    11      12           12         176620          16137     0.05
+    12       1            1          11721          11721     0.01
+  total nodes=4444880 bound evaluations=108298768 cpu=0.92 s wall=0.25 s; subsets covered by finished jobs=4096
+RESULT T12 PROVED: no pair of deterministic strategies scores more than 96

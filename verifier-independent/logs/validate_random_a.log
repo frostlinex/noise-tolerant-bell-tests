@@ -1,0 +1,1 @@
+VALIDATE random seed=2: 150 instances, 112 with maximum > 0, 900 prover runs, all equal to brute force; maxima range 0..1005; 31.4 s

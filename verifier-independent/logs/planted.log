@@ -1,0 +1,18 @@
+CLIMB T10 best=12 (claimed bound 12) hits=19012 of 40000
+PLANTED T10: 1204 strategy patterns with values 6..12 (claimed bound 12), 2022 searches, missed: 0, nodes 11537
+CLIMB T12 best=96 (claimed bound 96) hits=18282 of 40000
+PLANTED T12: 3427 strategy patterns with values 48..96 (claimed bound 96), 6028 searches, missed: 0, nodes 49521
+CLIMB T15 best=336 (claimed bound 336) hits=30120 of 60000
+PLANTED T15: 4000 strategy patterns with values 175..336 (claimed bound 336), 6992 searches, missed: 0, nodes 64415
+CLIMB T15_noiseless best=0 (claimed bound 0) hits=54547 of 60000
+PLANTED T15_noiseless: 3597 strategy patterns with values -76..0 (claimed bound 0), 5767 searches, missed: 0, nodes 43872
+CLIMB T24S best=96 (claimed bound 96) hits=13691 of 30000
+PLANTED T24S: 4000 strategy patterns with values 48..96 (claimed bound 96), 6926 searches, missed: 0, nodes 81268
+CLIMB T18 best=1788 (claimed bound 1788) hits=478 of 50000
+PLANTED T18: 4000 strategy patterns with values 902..1788 (claimed bound 1788), 6398 searches, missed: 0, nodes 326305
+CLIMB T24 best=2992 (claimed bound 2992) hits=451 of 25000
+PLANTED T24: 900 strategy patterns with values 1508..2992 (claimed bound 2992), 1405 searches, missed: 0, nodes 10436687
+CLIMB T24_noiseless best=1280 (claimed bound 1280) hits=340 of 25000
+PLANTED T24_noiseless: 2500 strategy patterns with values 640..1280 (claimed bound 1280), 3922 searches, missed: 0, nodes 3670431
+CLIMB T30 best=720 (claimed bound 720) hits=3737 of 25000
+PLANTED T30: 2000 strategy patterns with values 450..720 (claimed bound 720), 3121 searches, missed: 0, nodes 24406628

@@ -1,0 +1,15 @@
+T24: m=24 K=16 click=-48 claimed=2992 | verified generators=15, setting group order=18432, kernel order=1024 | subset orbits=3830 covering 16777216 = 2^24 subsets | 16-bit magnitude <= 20544 | wlog=1 mode=prove beta=2991 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0    3582            1              1              1     0.00
+     1       1           24              1              1     0.00
+     2       3          276              3              1     0.00
+     3       7         2024              7              1     0.00
+     4      18        10626             18              1     0.00
+     5      34        42504            125              4     0.00
+     6      72       134596            633             15     0.00
+     7     113       337248           1564             22     0.00
+  total nodes=2352 bound evaluations=105457 cpu=0.00 s wall=0.40 s; subsets covered by finished jobs=527299
+  STRATEGY value 2992 (re-evaluated 2992)
+  F -1 0 -1 0 -1 2 2 -1 4 -1 -1 -1 -1 0 -1 4 -1 -1 -1 -1 -1 -1 -1 -1
+  G -1 0 -1 0 10 2 2 2 4 -1 14 4 -1 0 -1 4 -1 -1 0 0 0 3 3 3
+RESULT T24 EXCEEDS beta=2991: value 2992

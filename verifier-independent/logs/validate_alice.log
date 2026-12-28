@@ -1,0 +1,1 @@
+VALIDATE alice  seed=3: 24 instances, 17 with maximum > 0, 144 prover runs, all equal to brute force; maxima range 0..330; 11.8 s

@@ -1,0 +1,10 @@
+T10                34 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 1024 = 2^10: True
+T12                51 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 4096 = 2^12: True
+T15_noiseless      46 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 32768 = 2^15: True
+T15                46 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 32768 = 2^15: True
+T18              2815 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 262144 = 2^18: True
+T24_noiseless    3830 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 16777216 = 2^24: True
+T24              3830 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 16777216 = 2^24: True
+T24S             3830 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 16777216 = 2^24: True
+T30             40470 patterns searched, pairwise inequivalent: True, orbit sizes as logged: True, sum 1073741824 = 2^30: True
+COVERAGE COMPLETE

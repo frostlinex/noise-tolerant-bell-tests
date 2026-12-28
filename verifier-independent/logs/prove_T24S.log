@@ -1,0 +1,29 @@
+T24S: m=24 K=16 click=0 claimed=96 | verified generators=15, setting group order=18432, kernel order=1024 | subset orbits=3830 covering 16777216 = 2^24 subsets | 16-bit magnitude <= 660 | wlog=1 mode=prove beta=96 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0       1            1              1              1     0.00
+     1       1           24              1              1     0.00
+     2       3          276              3              1     0.00
+     3       7         2024              7              1     0.00
+     4      18        10626             18              1     0.00
+     5      34        42504            177             10     0.00
+     6      72       134596            815             16     0.00
+     7     124       346104           2043             29     0.00
+     8     210       735471           5990             71     0.01
+     9     301      1307504          16093            150     0.02
+    10     410      1961256          40034            249     0.04
+    11     476      2496144          69867            278     0.08
+    12     516      2704156         100658            383     0.12
+    13     476      2496144         124018            740     0.15
+    14     410      1961256         121667            683     0.16
+    15     301      1307504          97785            948     0.14
+    16     210       735471          62476            706     0.10
+    17     124       346104          35965            643     0.06
+    18      72       134596          16602            522     0.03
+    19      34        42504           6288            363     0.01
+    20      18        10626           3893            377     0.01
+    21       7         2024           1344            320     0.00
+    22       3          276            577            238     0.00
+    23       1           24            116            116     0.00
+    24       1            1             62             62     0.00
+  total nodes=706500 bound evaluations=41782812 cpu=0.95 s wall=0.63 s; subsets covered by finished jobs=16777216
+RESULT T24S PROVED: no pair of deterministic strategies scores more than 96

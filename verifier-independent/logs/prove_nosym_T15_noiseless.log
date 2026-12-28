@@ -1,0 +1,20 @@
+T15_noiseless: m=15 K=8 click=-24 claimed=0 | verified generators=0, setting group order=1, kernel order=1 | subset orbits=32768 covering 32768 = 2^15 subsets | 16-bit magnitude <= 1367 | wlog=1 mode=prove beta=0 threads=4
+  size  orbits      subsets          nodes      max/orbit    cpu s
+     0       1            1              1              1     0.00
+     1      15           15             15              1     0.00
+     2     105          105            105              1     0.00
+     3     455          455            455              1     0.00
+     4    1365         1365           1365              1     0.00
+     5    3003         3003         245491            105     0.06
+     6    5005         5005        3757173            777     1.06
+     7    6435         6435        6238363           1033     1.86
+     8    6435         6435        7192955           1289     2.54
+     9    5005         5005        4455253            969     1.66
+    10    3003         3003        9138899           3849     4.48
+    11    1365         1365        8203549           7753     4.48
+    12     455          455        6619839          17033     3.65
+    13     105          105        1556273          22153     0.48
+    14      15           15         124487           8777     0.06
+    15       1            1           2889           2889     0.00
+  total nodes=47537112 bound evaluations=1253707392 cpu=20.33 s wall=5.10 s; subsets covered by finished jobs=32768
+RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0

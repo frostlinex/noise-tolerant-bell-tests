@@ -1,0 +1,67 @@
+== T10 : m=10 n=3
+   ideal Born probabilities: state vector vs exact integers, max deviation 2.78e-17; normalisation error 2.22e-16
+   V=1       exact eta^2 coeff 30           claimed 30           | eta coeff 0      claimed 0      | eta_crit 0.632455532033676 claimed 0.632455532 -> OK
+       numeric cross-checks: agreement prob err 2.2e-16, full rho operator err 2.8e-17, score-with-loss err 1.4e-14 -> OK; score at eta=1: 30.0000 (bound 12)
+   V=99/100  exact eta^2 coeff 579/20       claimed 579/20       | eta coeff 0      claimed 0      | eta_crit 0.643822779979650 claimed 0.64382278 -> OK
+       numeric cross-checks: agreement prob err 5.6e-16, full rho operator err 2.8e-17, score-with-loss err 1.1e-14 -> OK; score at eta=1: 28.9500 (bound 12)
+   V=49/50   exact eta^2 coeff 279/10       claimed 279/10       | eta coeff 0      claimed 0      | eta_crit 0.655825835783953 claimed 0.655825836 -> OK
+       numeric cross-checks: agreement prob err 5.6e-16, full rho operator err 5.6e-17, score-with-loss err 1.4e-14 -> OK; score at eta=1: 27.9000 (bound 12)
+== T12 : m=12 n=3
+   ideal Born probabilities: state vector vs exact integers, max deviation 2.78e-17; normalisation error 2.22e-16
+   V=1       exact eta^2 coeff 288          claimed 288          | eta coeff 0      claimed 0      | eta_crit 0.577350269189626 claimed 0.577350269 -> OK
+       numeric cross-checks: agreement prob err 2.2e-16, full rho operator err 2.8e-17, score-with-loss err 1.1e-13 -> OK; score at eta=1: 288.0000 (bound 96)
+   V=99/100  exact eta^2 coeff 55233/200    claimed 55233/200    | eta coeff 0      claimed 0      | eta_crit 0.589591614327583 claimed 0.589591614 -> OK
+       numeric cross-checks: agreement prob err 5.6e-16, full rho operator err 2.8e-17, score-with-loss err 1.7e-13 -> OK; score at eta=1: 276.1650 (bound 96)
+   V=49/50   exact eta^2 coeff 26433/100    claimed 26433/100    | eta coeff 0      claimed 0      | eta_crit 0.602646152940758 claimed 0.602646153 -> OK
+       numeric cross-checks: agreement prob err 5.6e-16, full rho operator err 2.8e-17, score-with-loss err 1.7e-13 -> OK; score at eta=1: 264.3300 (bound 96)
+== T15_noiseless : m=15 n=3
+   ideal Born probabilities: state vector vs exact integers, max deviation 5.55e-17; normalisation error 2.22e-16
+   V=1       exact eta^2 coeff 1455         claimed 1455         | eta coeff -720   claimed -720   | eta_crit 0.494845360824742 claimed 0.494845361 -> OK
+       numeric cross-checks: agreement prob err 2.2e-16, full rho operator err 0.0e+00, score-with-loss err 3.4e-13 -> OK; score at eta=1: 735.0000 (bound 0)
+== T15 : m=15 n=3
+   ideal Born probabilities: state vector vs exact integers, max deviation 5.55e-17; normalisation error 2.22e-16
+   V=1       exact eta^2 coeff 1365         claimed 1365         | eta coeff 0      claimed 0      | eta_crit 0.496138938356834 claimed 0.496138938 -> OK
+       numeric cross-checks: agreement prob err 2.2e-16, full rho operator err 3.5e-18, score-with-loss err 4.5e-13 -> OK; score at eta=1: 1365.0000 (bound 336)
+   V=99/100  exact eta^2 coeff 208173/160   claimed 208173/160   | eta coeff 0      claimed 0      | eta_crit 0.508179836963508 claimed 0.508179837 -> OK
+       numeric cross-checks: agreement prob err 6.7e-16, full rho operator err 6.9e-18, score-with-loss err 6.8e-13 -> OK; score at eta=1: 1301.0812 (bound 336)
+   V=49/50   exact eta^2 coeff 98973/80     claimed 98973/80     | eta coeff 0      claimed 0      | eta_crit 0.521142227518342 claimed 0.521142228 -> OK
+       numeric cross-checks: agreement prob err 5.6e-16, full rho operator err 3.5e-18, score-with-loss err 5.7e-13 -> OK; score at eta=1: 1237.1625 (bound 336)
+== T18 : m=18 n=4
+   ideal Born probabilities: state vector vs exact integers, max deviation 4.86e-17; normalisation error 4.44e-16
+   V=1       exact eta^2 coeff 15786        claimed 15786        | eta coeff -3636  claimed -3636  | eta_crit 0.470873043605880 claimed 0.470873044 -> OK
+       numeric cross-checks: agreement prob err 4.4e-16, full rho operator err 2.8e-17, score-with-loss err 7.3e-12 -> OK; score at eta=1: 12150.0000 (bound 1788)
+   V=99/100  exact eta^2 coeff 5987313/400  claimed 5987313/400  | eta coeff -3636  claimed -3636  | eta_crit 0.487795927994365 claimed 0.487795928 -> OK
+       numeric cross-checks: agreement prob err 7.8e-16, full rho operator err 2.8e-17, score-with-loss err 9.1e-12 -> OK; score at eta=1: 11332.2825 (bound 1788)
+   V=49/50   exact eta^2 coeff 2830113/200  claimed 2830113/200  | eta coeff -3636  claimed -3636  | eta_crit 0.506445429285253 claimed 0.506445429 -> OK
+       numeric cross-checks: agreement prob err 1.1e-15, full rho operator err 2.8e-17, score-with-loss err 9.1e-12 -> OK; score at eta=1: 10514.5650 (bound 1788)
+== T24_noiseless : m=24 n=4
+   ideal Born probabilities: state vector vs exact integers, max deviation 4.86e-17; normalisation error 4.44e-16
+   V=1       exact eta^2 coeff 10104        claimed 10104        | eta coeff -1248  claimed -1248  | eta_crit 0.423000737535110 claimed 0.423000738 -> OK
+       numeric cross-checks: agreement prob err 4.4e-16, full rho operator err 6.9e-18, score-with-loss err 7.3e-12 -> OK; score at eta=1: 8856.0000 (bound 1280)
+   V=99/100  exact eta^2 coeff 1868259/200  claimed 1868259/200  | eta coeff -1248  claimed -1248  | eta_crit 0.442949372967239 claimed 0.442949373 -> OK
+       numeric cross-checks: agreement prob err 7.8e-16, full rho operator err 2.8e-17, score-with-loss err 7.3e-12 -> OK; score at eta=1: 8093.2950 (bound 1280)
+== T24 : m=24 n=4
+   ideal Born probabilities: state vector vs exact integers, max deviation 4.86e-17; normalisation error 4.44e-16
+   V=1       exact eta^2 coeff 22128        claimed 22128        | eta coeff -2304  claimed -2304  | eta_crit 0.423441438159995 claimed 0.423441438 -> OK
+       numeric cross-checks: agreement prob err 4.4e-16, full rho operator err 1.7e-18, score-with-loss err 1.5e-11 -> OK; score at eta=1: 19824.0000 (bound 2992)
+   V=99/100  exact eta^2 coeff 4124937/200  claimed 4124937/200  | eta coeff -2304  claimed -2304  | eta_crit 0.440808262916309 claimed 0.440808263 -> OK
+       numeric cross-checks: agreement prob err 7.8e-16, full rho operator err 8.7e-19, score-with-loss err 1.8e-11 -> OK; score at eta=1: 18320.6850 (bound 2992)
+   V=49/50   exact eta^2 coeff 1912137/100  claimed 1912137/100  | eta coeff -2304  claimed -2304  | eta_crit 0.460376473425940 claimed 0.460376473 -> OK
+       numeric cross-checks: agreement prob err 1.1e-15, full rho operator err 8.7e-19, score-with-loss err 1.8e-11 -> OK; score at eta=1: 16817.3700 (bound 2992)
+== T24S : m=24 n=4
+   ideal Born probabilities: state vector vs exact integers, max deviation 4.86e-17; normalisation error 4.44e-16
+   V=1       exact eta^2 coeff 576          claimed 576          | eta coeff 0      claimed 0      | eta_crit 0.408248290463863 claimed 0.40824829 -> OK
+       numeric cross-checks: agreement prob err 4.4e-16, full rho operator err 1.7e-18, score-with-loss err 3.4e-13 -> OK; score at eta=1: 576.0000 (bound 96)
+   V=99/100  exact eta^2 coeff 52569/100    claimed 52569/100    | eta coeff 0      claimed 0      | eta_crit 0.427337257642806 claimed 0.427337258 -> OK
+       numeric cross-checks: agreement prob err 7.8e-16, full rho operator err 2.6e-18, score-with-loss err 4.5e-13 -> OK; score at eta=1: 525.6900 (bound 96)
+   V=49/50   exact eta^2 coeff 23769/50     claimed 23769/50     | eta coeff 0      claimed 0      | eta_crit 0.449381472906195 claimed 0.449381473 -> OK
+       numeric cross-checks: agreement prob err 1.1e-15, full rho operator err 5.2e-18, score-with-loss err 4.5e-13 -> OK; score at eta=1: 475.3800 (bound 96)
+   V=19/20   exact eta^2 coeff 6489/20      claimed 6489/20      | eta coeff 0      claimed 0      | eta_crit 0.543953439578273 claimed 0.54395344 -> OK
+       numeric cross-checks: agreement prob err 1.0e-15, full rho operator err 2.6e-18, score-with-loss err 5.1e-13 -> OK; score at eta=1: 324.4500 (bound 96)
+== T30 : m=30 n=3
+   ideal Born probabilities: state vector vs exact integers, max deviation 5.55e-17; normalisation error 2.22e-16
+   V=1       exact eta^2 coeff 4590         claimed 4590         | eta coeff -720   claimed -720   | eta_crit 0.482181574156353 claimed 0.482181574 -> OK
+       numeric cross-checks: agreement prob err 2.2e-16, full rho operator err 0.0e+00, score-with-loss err 1.8e-12 -> OK; score at eta=1: 3870.0000 (bound 720)
+   V=99/100  exact eta^2 coeff 21732/5      claimed 21732/5      | eta coeff -720   claimed -720   | eta_crit 0.498176025822010 claimed 0.498176026 -> OK
+       numeric cross-checks: agreement prob err 6.7e-16, full rho operator err 5.2e-18, score-with-loss err 1.8e-12 -> OK; score at eta=1: 3626.4000 (bound 720)
+ALL QUANTUM CHECKS PASSED

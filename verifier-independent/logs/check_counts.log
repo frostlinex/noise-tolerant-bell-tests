@@ -1,0 +1,9 @@
+T10            |G|=120  subset orbits (Burnside)=34   strategies up to Pauli relabelling=54481141   all strategies=3486784401
+T12            |G|=576  subset orbits (Burnside)=51   strategies up to Pauli relabelling=4412961713   all strategies=282429536481
+T15_noiseless  |G|=20160  subset orbits (Burnside)=46   strategies up to Pauli relabelling=3217048939378   all strategies=205891132094649
+T15            |G|=20160  subset orbits (Burnside)=46   strategies up to Pauli relabelling=3217048939378   all strategies=205891132094649
+T18            |G|=192  subset orbits (Burnside)=2815   strategies up to Pauli relabelling=54933925916757762343   all strategies=14063084452067724991009
+T24_noiseless  |G|=18432  subset orbits (Burnside)=3830   strategies up to Pauli relabelling=1325971372322707304249929289   all strategies=339448671314611904643504117121
+T24            |G|=18432  subset orbits (Burnside)=3830   strategies up to Pauli relabelling=1325971372322707304249929289   all strategies=339448671314611904643504117121
+T24S           |G|=18432  subset orbits (Burnside)=3830   strategies up to Pauli relabelling=1325971372322707304249929289   all strategies=339448671314611904643504117121
+T30            |G|=40320  subset orbits (Burnside)=40470   strategies up to Pauli relabelling=662361848050253179911141151   all strategies=42391158275216203514294433201

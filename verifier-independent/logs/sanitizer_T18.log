@@ -1,0 +1,2 @@
+  total nodes=510174 bound evaluations=26591703 cpu=4.23 s wall=6.06 s; subsets covered by finished jobs=262144
+RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788

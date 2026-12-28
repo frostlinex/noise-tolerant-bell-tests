@@ -1,0 +1,26 @@
+-- scalar
+  total nodes=613 bound evaluations=13981 cpu=0.00 s wall=0.04 s; subsets covered by finished jobs=1024
+RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  total nodes=1382 bound evaluations=48977 cpu=0.02 s wall=0.06 s; subsets covered by finished jobs=4096
+RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  total nodes=5955 bound evaluations=176063 cpu=0.08 s wall=0.42 s; subsets covered by finished jobs=32768
+RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  total nodes=1703 bound evaluations=58557 cpu=0.02 s wall=0.32 s; subsets covered by finished jobs=32768
+RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+-- simd
+  total nodes=613 bound evaluations=13981 cpu=0.00 s wall=0.06 s; subsets covered by finished jobs=1024
+RESULT T10 PROVED: no pair of deterministic strategies scores more than 12
+  total nodes=1382 bound evaluations=48977 cpu=0.00 s wall=0.06 s; subsets covered by finished jobs=4096
+RESULT T12 PROVED: no pair of deterministic strategies scores more than 96
+  total nodes=5955 bound evaluations=176063 cpu=0.02 s wall=0.29 s; subsets covered by finished jobs=32768
+RESULT T15 PROVED: no pair of deterministic strategies scores more than 336
+  total nodes=1703 bound evaluations=58557 cpu=0.01 s wall=0.26 s; subsets covered by finished jobs=32768
+RESULT T15_noiseless PROVED: no pair of deterministic strategies scores more than 0
+-- T18
+  total nodes=510174 bound evaluations=26591703 cpu=4.23 s wall=6.06 s; subsets covered by finished jobs=262144
+RESULT T18 PROVED: no pair of deterministic strategies scores more than 1788
+-- T24S
+  total nodes=706500 bound evaluations=41782812 cpu=6.64 s wall=10.95 s; subsets covered by finished jobs=16777216
+RESULT T24S PROVED: no pair of deterministic strategies scores more than 96
+-- T30
+PLANTED T30: 60 strategy patterns with values 450..720 (claimed bound 720), 97 searches, missed: 0, nodes 367948

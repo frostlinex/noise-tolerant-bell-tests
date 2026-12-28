@@ -1,0 +1,17 @@
+# Runs the short checks on a Linux machine, and the second program on its first stages.
+name: Verify
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  main-verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh verify_all.sh 4
+  independent-verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages numpy
+      - run: cd verifier-independent && ./run_all.sh
